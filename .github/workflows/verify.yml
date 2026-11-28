@@ -1,0 +1,17 @@
+name: RS42 project checks
+on:
+  push:
+    branches: ["**"]
+permissions:
+  contents: read
+jobs:
+  project-checks:
+    name: RS42 project checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate the actual tracked project and unchanged controls
+        run: python3 -I -B .github/workflows/project_checks.py
